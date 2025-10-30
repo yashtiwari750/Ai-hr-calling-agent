@@ -1,19 +1,18 @@
 /**
  * AnimatedBackground Component
- *
+ * 
  * Creates an animated particle background effect using HTML5 Canvas
  * Features:
  * - Floating particles with random movement
  * - Mouse interaction (particles move away from cursor)
  * - Gradient overlay effects
  * - Responsive to window resize
- * - Performance optimized with reduced particle count and throttled rendering
- *
+ * 
  * @param {Object} canvasRef - React ref for the canvas element
  * @param {Object} styles - Style object
  */
 
-import React, { useEffect, memo } from 'react';
+import React, { useEffect } from 'react';
 
 const AnimatedBackground = ({ canvasRef, styles }) => {
   useEffect(() => {
@@ -72,15 +71,10 @@ const AnimatedBackground = ({ canvasRef, styles }) => {
 
     /**
      * Initialize particles array
-     * Reduced particle count for better performance
      */
     const initParticles = () => {
       particles = [];
-      // Reduced from 15000 to 25000 for better performance
-      const particleCount = Math.min(
-        Math.floor((canvas.width * canvas.height) / 25000),
-        50 // Cap at 50 particles maximum
-      );
+      const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
       for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
       }
@@ -166,7 +160,7 @@ const AnimatedBackground = ({ canvasRef, styles }) => {
     <>
       {/* Canvas for particle animation */}
       <canvas ref={canvasRef} style={styles.canvas} />
-
+      
       {/* Gradient overlays for visual depth */}
       <div style={styles.gradientOverlay} />
       <div style={styles.mouseGradient} />
@@ -174,6 +168,5 @@ const AnimatedBackground = ({ canvasRef, styles }) => {
   );
 };
 
-// Memoize component to prevent unnecessary re-renders
-export default memo(AnimatedBackground);
+export default AnimatedBackground;
 
